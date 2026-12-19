@@ -40,6 +40,5 @@ Tap to cycle. Highlights include:
 ## Welcome song
 
 On launch the app plays the kingdom's welcome song — an original track
-by the author, shipped base64-encoded in
-`app/src/main/assets/welcome_song.b64` and decoded on first play.
-Long-pressing the patio replays it.
+by the author, shipped as the `app/src/main/res/raw/welcome_song.mp3`
+resource. Long-pressing the patio replays it.

@@ -11,8 +11,6 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.media.MediaPlayer
 import android.os.Bundle
-import android.util.Base64
-import java.io.File
 import android.view.MotionEvent
 import android.view.View
 import android.view.animation.BounceInterpolator
@@ -36,25 +34,16 @@ class MainActivity : Activity() {
 
     /**
      * Plays the kingdom's welcome song: an original track by the author,
-     * shipped base64-encoded in assets/welcome_song.b64 (decoded to cache
-     * on first play) so it can live in the repo as text.
+     * shipped as a raw resource.
      * Long-press the patio to hear it again. No, no, no, no, no.
      */
     private fun playWelcomeSong() {
-        val songFile = File(cacheDir, "welcome_song.mp3")
-        if (!songFile.exists()) {
-            try {
-                val encoded = assets.open("welcome_song.b64").bufferedReader().readText()
-                songFile.writeBytes(Base64.decode(encoded, Base64.DEFAULT))
-            } catch (e: Exception) {
-                return // It's quiet. Too quiet.
-            }
-        }
         player?.release()
-        player = MediaPlayer().apply {
-            setDataSource(songFile.absolutePath)
-            setOnCompletionListener { it.release(); if (player === it) player = null }
-            prepare()
+        player = MediaPlayer.create(this, R.raw.welcome_song)?.apply {
+            setOnCompletionListener {
+                it.release()
+                if (player === it) player = null
+            }
             start()
         }
     }
