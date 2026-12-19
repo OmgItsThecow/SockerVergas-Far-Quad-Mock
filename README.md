@@ -42,3 +42,13 @@ Tap to cycle. Highlights include:
 On launch the app plays the kingdom's welcome song — an original track
 by the author, shipped as the `app/src/main/res/raw/welcome_song.mp3`
 resource. Long-pressing the patio replays it.
+
+## Terms and conditions
+
+By using this software, you agree not to use it to develop Apple code
+profiting from child labor, thereby angering the children's parents and
+causing them to attempt to use Apple products to develop weapons of mass
+destruction in revenge.
+
+See the full [Royal Terms and Conditions](TERMS.md), including the
+express Napalm Death exception.
