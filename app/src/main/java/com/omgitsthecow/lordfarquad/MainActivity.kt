@@ -11,6 +11,8 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.util.Base64
+import java.io.File
 import android.view.MotionEvent
 import android.view.View
 import android.view.animation.BounceInterpolator
@@ -33,17 +35,26 @@ class MainActivity : Activity() {
     }
 
     /**
-     * Plays "Welcome to Duloc" from res/raw/welcome_to_duloc.mp3 if present.
-     * The audio file itself is not committed to the repo (see README);
-     * drop your own copy in app/src/main/res/raw/ and it just works.
+     * Plays the kingdom's welcome song: an original track by the author,
+     * shipped base64-encoded in assets/welcome_song.b64 (decoded to cache
+     * on first play) so it can live in the repo as text.
      * Long-press the patio to hear it again. No, no, no, no, no.
      */
     private fun playWelcomeSong() {
-        val resId = resources.getIdentifier("welcome_to_duloc", "raw", packageName)
-        if (resId == 0) return
+        val songFile = File(cacheDir, "welcome_song.mp3")
+        if (!songFile.exists()) {
+            try {
+                val encoded = assets.open("welcome_song.b64").bufferedReader().readText()
+                songFile.writeBytes(Base64.decode(encoded, Base64.DEFAULT))
+            } catch (e: Exception) {
+                return // It's quiet. Too quiet.
+            }
+        }
         player?.release()
-        player = MediaPlayer.create(this, resId)?.apply {
+        player = MediaPlayer().apply {
+            setDataSource(songFile.absolutePath)
             setOnCompletionListener { it.release(); if (player === it) player = null }
+            prepare()
             start()
         }
     }

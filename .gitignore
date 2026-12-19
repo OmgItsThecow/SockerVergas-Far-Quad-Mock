@@ -4,5 +4,3 @@ app/build/
 local.properties
 *.iml
 .idea/
-# Copyrighted audio stays local; see README
-app/src/main/res/raw/*.mp3

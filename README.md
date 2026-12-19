@@ -39,8 +39,7 @@ Tap to cycle. Highlights include:
 
 ## Welcome song
 
-On launch the app plays the Duloc welcome song, and long-pressing the
-patio replays it. The audio file is **not** in this repo: place your own
-copy at `app/src/main/res/raw/welcome_to_duloc.mp3` before building and
-it will be picked up automatically. Without it, the app simply opens in
-silence. It's quiet. Too quiet.
+On launch the app plays the kingdom's welcome song — an original track
+by the author, shipped base64-encoded in
+`app/src/main/assets/welcome_song.b64` and decoded on first play.
+Long-pressing the patio replays it.
