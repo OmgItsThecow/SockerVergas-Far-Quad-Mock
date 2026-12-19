@@ -36,3 +36,11 @@ Tap to cycle. Highlights include:
 > "Many of you will starve to death... But it's a sacrifice I'm willing to make."
 >
 > — Lord Far Quad, stamping **SACRIFICE ACCEPTED** over his fading peasants
+
+## Welcome song
+
+On launch the app plays the Duloc welcome song, and long-pressing the
+patio replays it. The audio file is **not** in this repo: place your own
+copy at `app/src/main/res/raw/welcome_to_duloc.mp3` before building and
+it will be picked up automatically. Without it, the app simply opens in
+silence. It's quiet. Too quiet.

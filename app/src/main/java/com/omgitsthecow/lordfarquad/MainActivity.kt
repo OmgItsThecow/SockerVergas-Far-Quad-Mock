@@ -9,6 +9,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
@@ -23,13 +24,38 @@ import kotlin.math.min
  * the next decree. Definitely not about anyone in particular.
  */
 class MainActivity : Activity() {
+    private var player: MediaPlayer? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(FarQuadView(this))
+        setContentView(FarQuadView(this) { playWelcomeSong() })
+        playWelcomeSong()
+    }
+
+    /**
+     * Plays "Welcome to Duloc" from res/raw/welcome_to_duloc.mp3 if present.
+     * The audio file itself is not committed to the repo (see README);
+     * drop your own copy in app/src/main/res/raw/ and it just works.
+     * Long-press the patio to hear it again. No, no, no, no, no.
+     */
+    private fun playWelcomeSong() {
+        val resId = resources.getIdentifier("welcome_to_duloc", "raw", packageName)
+        if (resId == 0) return
+        player?.release()
+        player = MediaPlayer.create(this, resId)?.apply {
+            setOnCompletionListener { it.release(); if (player === it) player = null }
+            start()
+        }
+    }
+
+    override fun onDestroy() {
+        player?.release()
+        player = null
+        super.onDestroy()
     }
 }
 
-class FarQuadView(context: Context) : View(context) {
+class FarQuadView(context: Context, private val onLongPress: () -> Unit = {}) : View(context) {
 
     private val decrees = listOf(
         "Many of your code done here will be trivial when I relaunch it in the future, but improved.",
@@ -46,6 +72,7 @@ class FarQuadView(context: Context) : View(context) {
 
     init {
         dropBanner()
+        setOnLongClickListener { onLongPress(); true }
     }
 
     private fun dropBanner() {
@@ -62,12 +89,14 @@ class FarQuadView(context: Context) : View(context) {
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.action == MotionEvent.ACTION_DOWN) {
+        // Let View handle long-press detection (replay the welcome song)
+        val handled = super.onTouchEvent(event)
+        if (event.action == MotionEvent.ACTION_UP && event.eventTime - event.downTime < 400) {
             decreeIndex = (decreeIndex + 1) % decrees.size
             dropBanner()
             return true
         }
-        return super.onTouchEvent(event)
+        return handled || event.action == MotionEvent.ACTION_DOWN
     }
 
     override fun onDraw(canvas: Canvas) {
