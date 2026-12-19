@@ -33,6 +33,7 @@ class FarQuadView(context: Context) : View(context) {
 
     private val decrees = listOf(
         "Many of your code done here will be trivial when I relaunch it in the future, but improved.",
+        "Many of you will starve to death... But it's a sacrifice I'm willing to make.",
         "Your little app is adorable. I shall build the same thing, but with a blue banner.",
         "Privacy is very important to me. That is why I collect it all personally.",
         "I did not copy your idea. I merely arrived at it later, with more lawyers.",
@@ -97,6 +98,7 @@ class FarQuadView(context: Context) : View(context) {
         canvas.drawText("A PERFECTLY ORIGINAL KINGDOM", w / 2f, h * 0.245f, paint)
 
         drawBanner(canvas, w, h, u)
+        if (decrees[decreeIndex].contains("starve")) drawStarvingPeasants(canvas, w, h, u)
         drawLord(canvas, w, h, u)
 
         // Ring patio
@@ -268,6 +270,47 @@ class FarQuadView(context: Context) : View(context) {
         paint.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
         paint.textSize = 3.2f * u
         canvas.drawText("HIS TININESS", cx, groundY + 5.2f * u, paint)
+    }
+
+    /** The peasants receive the news with appropriate enthusiasm. */
+    private fun drawStarvingPeasants(canvas: Canvas, w: Float, h: Float, u: Float) {
+        val groundY = h * 0.875f
+        // Fading peasant silhouettes with empty bowls, flanking His Tininess
+        val spots = listOf(0.14f, 0.26f, 0.74f, 0.86f)
+        spots.forEachIndexed { i, fx ->
+            val cx = w * fx
+            val alpha = 200 - i * 35
+            paint.color = Color.argb(alpha, 70, 62, 55)
+            canvas.drawCircle(cx, groundY - 11f * u, 3f * u, paint)
+            canvas.drawRoundRect(
+                RectF(cx - 3.2f * u, groundY - 8f * u, cx + 3.2f * u, groundY),
+                2f * u, 2f * u, paint
+            )
+            // Empty bowl held hopefully upward
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 0.8f * u
+            paint.color = Color.argb(alpha, 90, 70, 45)
+            canvas.drawArc(
+                RectF(cx + 2.5f * u, groundY - 9f * u, cx + 8.5f * u, groundY - 4f * u),
+                0f, 180f, false, paint
+            )
+            paint.style = Paint.Style.FILL
+        }
+        // Official stamp of approval
+        paint.color = Color.argb(215, 160, 40, 45)
+        paint.textAlign = Paint.Align.CENTER
+        paint.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        paint.textSize = 4.2f * u
+        canvas.save()
+        canvas.rotate(-8f, w / 2f, h * 0.665f)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 0.7f * u
+        canvas.drawRoundRect(
+            RectF(w * 0.22f, h * 0.64f, w * 0.78f, h * 0.69f), 2f * u, 2f * u, paint
+        )
+        paint.style = Paint.Style.FILL
+        canvas.drawText("SACRIFICE ACCEPTED", w / 2f, h * 0.678f, paint)
+        canvas.restore()
     }
 
     private fun wrapText(text: String, maxWidth: Float, paint: Paint): List<String> {

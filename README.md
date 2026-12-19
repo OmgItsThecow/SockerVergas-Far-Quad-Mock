@@ -28,3 +28,11 @@ dependencies beyond the Android SDK.
 Lord Far-Quad is an original parody character. Any resemblance to
 short-statured fictional lords or social-network founders is purely
 coincidental and, frankly, legally convenient.
+
+## Royal decrees
+
+Tap to cycle. Highlights include:
+
+> "Many of you will starve to death... But it's a sacrifice I'm willing to make."
+>
+> — Lord Far Quad, stamping **SACRIFICE ACCEPTED** over his fading peasants
